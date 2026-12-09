@@ -28,7 +28,9 @@
 "Aktiv seit %@ · jetzt %lld %%" = "Active since %@ · now %lld %%";
 "Zeitplan bearbeiten …" = "Edit schedule …";
 "Zeitplan" = "Schedule";
-"Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. Zwischen zwei Punkten wird sanft übergeblendet." = "From each time on, its brightness applies to all external displays. Between two points the brightness fades smoothly.";
+"Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. Zwischen zwei Punkten wird sanft übergeblendet. Optional wechselt auch die Farbtemperatur, z. B. abends auf 5000 K." = "From each time on, its brightness applies to all external displays. Between two points the brightness fades smoothly. Optionally the color temperature changes too, e.g. to 5000 K in the evening.";
+"Farbe –" = "Color –";
+"Farbtemperatur ab diesem Zeitpunkt. „–“ behält die vorherige." = "Color temperature from this time on. “–” keeps the previous one.";
 "Zeitpunkt hinzufügen" = "Add time";
 "Übergang: %lld min" = "Transition: %lld min";
 "Standard" = "Defaults";
@@ -47,3 +49,55 @@
 "Externer Monitor" = "External display";
 "links" = "left";
 "rechts" = "right";
+
+/* Monitor settings */
+"Monitor-Einstellungen" = "Display Settings";
+"Monitor-Einstellungen …" = "Display settings …";
+"Monitor" = "Display";
+"Auf alle Monitore anwenden" = "Apply to all displays";
+"Lese Monitor-Einstellungen …" = "Reading display settings …";
+"Farbe" = "Color";
+"Farbtemperatur / Modus" = "Color temperature / mode";
+"Rot" = "Red";
+"Grün" = "Green";
+"Blau" = "Blue";
+"Rot/Grün/Blau wirken meist nur im Modus „Benutzer“." = "Red/green/blue usually only take effect in a “User” mode.";
+"Bild" = "Picture";
+"Bildmodus" = "Picture mode";
+"Schärfe" = "Sharpness";
+"Eingang" = "Input";
+"Beim Wechsel zeigt der Monitor das Bild eines anderen Geräts. Zurück geht es am Monitor oder von dort aus. Der markierte Eingang ist der vom Monitor gemeldete und nicht immer korrekt." = "After switching, the display shows another device. Switch back on the display or from that device. The marked input is the one the display reports and isn't always correct.";
+"Eingang auf %@ wechseln?" = "Switch input to %@?";
+"Dieser Mac verliert dann das Bild auf dem Monitor." = "This Mac will no longer show on that display.";
+"Wechseln" = "Switch";
+"Power" = "Power";
+"Standby" = "Standby";
+"Ausschalten" = "Turn Off";
+"Monitor in Standby versetzen?" = "Put the display in standby?";
+"Aufwecken meist nur über die Power-Taste am Monitor, nicht mit Maus oder Tastatur." = "Usually it can only be woken with the display's power button, not with mouse or keyboard.";
+"Monitor ausschalten?" = "Turn off the display?";
+"Einschalten nur über die Power-Taste am Monitor." = "Turn it back on with the display's power button.";
+"Für die Nacht besser „Monitore ausschalten“ im Menü: Das weckt per Maus wieder auf." = "For the night, use “Turn off displays” in the menu instead: mouse or keyboard wakes them.";
+"Zurücksetzen" = "Reset";
+"Helligkeit & Kontrast" = "Brightness & Contrast";
+"Werkseinstellungen" = "Factory Settings";
+"%@ zurücksetzen?" = "Reset %@?";
+"Die Werte des Monitors werden auf Werkseinstellung gesetzt. Das lässt sich nicht rückgängig machen." = "The display's values are set back to factory defaults. This can't be undone.";
+"Weiter" = "Continue";
+"Abbrechen" = "Cancel";
+"Bist du sicher?" = "Are you sure?";
+"Das betrifft alle %lld Monitore." = "This affects all %lld displays.";
+"Das betrifft diesen Monitor." = "This affects this display.";
+
+/* MCCS value names */
+"mode.standard" = "Standard";
+"Nativ" = "Native";
+"Benutzer 1" = "User 1";
+"Benutzer 2" = "User 2";
+"Benutzer 3" = "User 3";
+"Produktivität" = "Productivity";
+"Gemischt" = "Mixed";
+"Film" = "Movie";
+"Benutzerdefiniert" = "Custom";
+"Spiele" = "Games";
+"Sport" = "Sports";

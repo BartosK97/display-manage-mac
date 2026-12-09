@@ -33,6 +33,10 @@ intact and actually reduces glare and power draw.
   - Any manual change pauses the schedule until the next point; “Resume” applies it right away
 - **Brightness keys** (F1/F2 or the sun keys) control all external displays, with an on-screen indicator.
   Hold <kbd>⌥ Option</kbd> + <kbd>⇧ Shift</kbd> for fine steps
+- **Display settings window** with everything the monitor reports over DDC: color temperature / color mode,
+  red/green/blue gain, picture mode, sharpness and input switching (e.g. between two Macs)
+- **Power and reset** (standby, off, brightness/contrast, color, factory settings), each behind two confirmations
+- **Color temperature in the schedule**, e.g. switch to 5000 K in the evening and back to 6500 K in the morning
 - **Displays off, Mac keeps running**: one click sends all monitors to standby (e.g. at night while builds or downloads
   keep running). Any mouse or keyboard input wakes them. Optionally keeps the Mac from idle-sleeping in the meantime
 - **Identical monitors are told apart** by serial number and labeled left/right
