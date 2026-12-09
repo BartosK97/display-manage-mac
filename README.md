@@ -1,7 +1,20 @@
-# DisplayManage
+<p align="center">
+  <img src="Resources/AppIcon-1024.png" width="160" alt="DisplayManage icon">
+</p>
 
-**Control the real hardware brightness of your external monitors from the macOS menu bar.**
-With a daily schedule that dims them smoothly in the evening, and the brightness keys working on all screens.
+<h1 align="center">DisplayManage</h1>
+
+<p align="center">
+  <b>Control the real hardware brightness of your external monitors from the macOS menu bar.</b><br>
+  With a daily schedule that dims them smoothly in the evening, and the brightness keys working on all screens.
+</p>
+
+<p align="center">
+  <a href="https://github.com/BartosK97/display-manage-mac/releases/latest">Download</a> ·
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="#build--install">Build from source</a> ·
+  made by <a href="https://bytebased.at">bytebased Studio</a>
+</p>
 
 DisplayManage talks to your monitors over **DDC/CI**, the standard control channel built into most
 monitors. It changes the backlight itself instead of putting a dark overlay on the image. That keeps colors and contrast
@@ -61,6 +74,16 @@ intact and actually reduces glare and power draw.
   /Applications/DisplayManage.app/Contents/MacOS/DisplayManage --list
   ```
 
+## Install
+
+1. Download the latest `DisplayManage-x.y.z.dmg` from [Releases](https://github.com/BartosK97/display-manage-mac/releases/latest)
+2. Open it and drag **DisplayManage** into **Applications**
+3. Start it. A sun icon appears in the menu bar
+4. Optional: click **Erlauben** in the menu to let the brightness keys control your monitors,
+   and turn on **Beim Anmelden starten** to launch at login
+
+Releases are signed with a Developer ID and notarized by Apple, so they open without Gatekeeper warnings.
+
 ## Build & install
 
 Requires Xcode (or the Command Line Tools) with Swift 5.10+.
@@ -75,6 +98,12 @@ open /Applications/DisplayManage.app
 `build-app.sh` signs the app with the first *Developer ID* or *Apple Development* identity in your keychain,
 or falls back to an ad-hoc signature. Override with `SIGN_IDENTITY="..." scripts/build-app.sh`.
 Signing with a stable identity keeps the Accessibility permission across rebuilds.
+
+### Release (maintainers)
+
+`scripts/release.sh` builds with the *Developer ID Application* certificate, packs a drag-to-install DMG,
+notarizes it with `notarytool` and staples the ticket. The version comes from `VERSION`. The one-time setup is described
+at the top of the script.
 
 ## How it works
 
@@ -111,4 +140,4 @@ Sources/DisplayManage/
 Commercial use is not allowed without written permission. The author may revoke or change these terms at any time.
 See [LICENSE](LICENSE) for the full terms.
 
-© 2026 Bartlomiej Kleczek (bytebased Studio)
+© 2026 Bartlomiej Kleczek · [bytebased Studio](https://bytebased.at)
