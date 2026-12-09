@@ -9,6 +9,7 @@ struct MenuContentView: View {
 
     private var store: DisplayStore { model.store }
     private var schedule: ScheduleEngine { model.schedule }
+    private var displaySleep: DisplaySleep { model.displaySleep }
 
     private static let presets: [(String, Int)] = [("Hell", 100), ("Tag", 80), ("Abend", 40), ("Nacht", 15)]
 
@@ -32,6 +33,8 @@ struct MenuContentView: View {
                 presets
             }
 
+            Divider()
+            sleepSection
             Divider()
             scheduleSection
             Divider()
@@ -105,6 +108,27 @@ struct MenuContentView: View {
 
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+    }
+
+    private var sleepSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                // Close the popover so nothing on screen keeps the displays awake.
+                NSApp.keyWindow?.close()
+                displaySleep.sleepDisplays()
+            } label: {
+                Label("Monitore ausschalten", systemImage: "moon.zzz.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .controlSize(.large)
+            .help("Monitore gehen in Standby, der Mac läuft weiter. Maus oder Taste weckt sie.")
+            Toggle("Mac dabei wach halten", isOn: Binding(
+                get: { displaySleep.keepMacAwake },
+                set: { displaySleep.keepMacAwake = $0 }))
+                .font(.caption)
+            Text("Aufwecken mit Maus oder Tastatur.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
     }
 
     private var presets: some View {

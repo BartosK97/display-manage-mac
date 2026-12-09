@@ -10,6 +10,7 @@ final class AppModel {
     let store = DisplayStore()
     let schedule: ScheduleEngine
     let hud = BrightnessHUD()
+    let displaySleep = DisplaySleep()
     private(set) var keys: BrightnessKeys!
 
     private init() {
