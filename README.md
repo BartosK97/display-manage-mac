@@ -40,7 +40,7 @@ intact and actually reduces glare and power draw.
 - **Launch at login** toggle
 - Lightweight native SwiftUI app with no Dock icon, no background services and no network access
 
-> The UI is currently in German.
+> The UI is available in English and German and follows your system language.
 
 ## Compatibility
 
@@ -93,8 +93,8 @@ then re-run the install. `--no-quarantine` skips the Gatekeeper prompt for this 
 1. Download the latest `DisplayManage-x.y.z.dmg` from [Releases](https://github.com/BartosK97/display-manage-mac/releases/latest)
 2. Open it and drag **DisplayManage** into **Applications**
 3. Start it. A sun icon appears in the menu bar
-4. Optional: click **Erlauben** in the menu to let the brightness keys control your monitors,
-   and turn on **Beim Anmelden starten** to launch at login
+4. Optional: click **Allow** (*Erlauben*) in the menu to let the brightness keys control your monitors,
+   and turn on **Launch at login** (*Beim Anmelden starten*)
 
 ### First launch after manual install: “Apple could not verify …”
 

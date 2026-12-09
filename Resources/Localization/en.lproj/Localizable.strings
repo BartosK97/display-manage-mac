@@ -1,0 +1,49 @@
+/* English UI strings. Keys are the German source texts used in the code. */
+
+/* Menu */
+"Bildschirme" = "Displays";
+"Suche Monitore …" = "Searching for displays …";
+"Kein DDC-fähiger Monitor gefunden." = "No DDC-capable display found.";
+"Alle" = "All";
+"Monitore neu suchen" = "Rescan displays";
+"Monitor antwortet nicht auf DDC" = "Display doesn't respond to DDC";
+"Kontrast anzeigen" = "Show contrast";
+
+/* Presets */
+"Hell" = "Bright";
+"Tag" = "Day";
+"Abend" = "Evening";
+"Nacht" = "Night";
+
+/* Displays off */
+"Monitore ausschalten" = "Turn off displays";
+"Monitore gehen in Standby, der Mac läuft weiter. Maus oder Taste weckt sie." = "Displays go to standby while the Mac keeps running. Move the mouse or press a key to wake them.";
+"Mac dabei wach halten" = "Keep Mac awake meanwhile";
+"Aufwecken mit Maus oder Tastatur." = "Wake with mouse or keyboard.";
+
+/* Schedule */
+"Zeitplan (automatisch dimmen)" = "Schedule (auto-dim)";
+"Pausiert bis %@" = "Paused until %@";
+"Fortsetzen" = "Resume";
+"Aktiv seit %@ · jetzt %lld %%" = "Active since %@ · now %lld %%";
+"Zeitplan bearbeiten …" = "Edit schedule …";
+"Zeitplan" = "Schedule";
+"Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. Zwischen zwei Punkten wird sanft übergeblendet." = "From each time on, its brightness applies to all external displays. Between two points the brightness fades smoothly.";
+"Zeitpunkt hinzufügen" = "Add time";
+"Übergang: %lld min" = "Transition: %lld min";
+"Standard" = "Defaults";
+"Übernehmen" = "Apply";
+
+/* Settings */
+"Helligkeitstasten steuern alle Monitore" = "Brightness keys control all displays";
+"Helligkeitstasten brauchen Bedienungshilfen-Zugriff" = "Brightness keys need Accessibility access";
+"Erlauben" = "Allow";
+"Beim Anmelden starten" = "Launch at login";
+"Über" = "About";
+"Beenden" = "Quit";
+"Helligkeit externer Monitore per DDC/CI." = "Brightness of external displays via DDC/CI.";
+
+/* Display names */
+"Externer Monitor" = "External display";
+"links" = "left";
+"rechts" = "right";
