@@ -1,0 +1,155 @@
+import SwiftUI
+
+struct MenuContentView: View {
+    let model: AppModel
+    @Environment(\.openWindow) private var openWindow
+    @State private var showContrast = false
+    @State private var launchAtLogin = LaunchAtLogin.isEnabled
+    @State private var keysTrusted = BrightnessKeys.isTrusted
+
+    private var store: DisplayStore { model.store }
+    private var schedule: ScheduleEngine { model.schedule }
+
+    private static let presets: [(String, Int)] = [("Hell", 100), ("Tag", 80), ("Abend", 40), ("Nacht", 15)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            header
+
+            if store.displays.isEmpty {
+                Text(store.isScanning ? "Suche Monitore …" : "Kein DDC-fähiger Monitor gefunden.")
+                    .foregroundStyle(.secondary)
+            } else {
+                if store.displays.count > 1 {
+                    sliderRow(title: "Alle", systemImage: "rectangle.on.rectangle",
+                              value: Binding(get: { store.averageBrightness },
+                                             set: { store.setAll(brightness: $0) }))
+                    Divider()
+                }
+                ForEach(store.displays) { display in
+                    displayRow(display)
+                }
+                presets
+            }
+
+            Divider()
+            scheduleSection
+            Divider()
+            settingsSection
+        }
+        .padding(16)
+        .frame(width: 320)
+        .onAppear {
+            keysTrusted = BrightnessKeys.isTrusted
+            launchAtLogin = LaunchAtLogin.isEnabled
+        }
+    }
+
+    private var header: some View {
+        HStack {
+            Text("Bildschirme").font(.headline)
+            Spacer()
+            Button {
+                store.rescan()
+            } label: {
+                Image(systemName: "arrow.clockwise")
+            }
+            .buttonStyle(.borderless)
+            .help("Monitore neu suchen")
+            .disabled(store.isScanning)
+        }
+    }
+
+    @ViewBuilder
+    private func displayRow(_ display: ManagedDisplay) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(display.name).font(.subheadline.weight(.medium))
+                if !display.isReachable {
+                    Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
+                        .help("Monitor antwortet nicht auf DDC")
+                }
+            }
+            sliderRow(title: nil, systemImage: "sun.max",
+                      value: Binding(get: { display.brightness },
+                                     set: { display.setBrightness($0); store.onManualChange?() }))
+            if showContrast {
+                sliderRow(title: nil, systemImage: "circle.lefthalf.filled",
+                          value: Binding(get: { display.contrast }, set: { display.setContrast($0) }))
+            }
+        }
+    }
+
+    private func sliderRow(title: String?, systemImage: String, value: Binding<Double>) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: systemImage).frame(width: 18).foregroundStyle(.secondary)
+            if let title { Text(title).frame(width: 36, alignment: .leading) }
+            Slider(value: value, in: 0...100)
+            Text("\(Int(value.wrappedValue.rounded()))")
+                .monospacedDigit().frame(width: 28, alignment: .trailing).foregroundStyle(.secondary)
+        }
+    }
+
+    private var presets: some View {
+        HStack(spacing: 6) {
+            ForEach(Self.presets, id: \.0) { name, value in
+                Button(name) { store.setAll(brightness: Double(value)) }
+                    .controlSize(.small)
+            }
+            Spacer()
+            Toggle(isOn: $showContrast) { Image(systemName: "circle.lefthalf.filled") }
+                .toggleStyle(.button).controlSize(.small).help("Kontrast anzeigen")
+        }
+    }
+
+    private var scheduleSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle("Zeitplan (automatisch dimmen)", isOn: Binding(
+                get: { schedule.config.enabled },
+                set: { schedule.config.enabled = $0 }))
+            if schedule.config.enabled {
+                if schedule.isPaused, let until = schedule.overrideUntil {
+                    HStack {
+                        Text("Pausiert bis \(until.formatted(date: .omitted, time: .shortened))")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Fortsetzen") { schedule.resume() }.controlSize(.small)
+                    }
+                } else if let p = schedule.activePoint(), let t = schedule.targetBrightness(at: Date()) {
+                    Text("Aktiv seit \(p.timeString) · jetzt \(t) %")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Button("Zeitplan bearbeiten …") {
+                openWindow(id: "schedule")
+                NSApp.activate(ignoringOtherApps: true)
+            }
+            .controlSize(.small)
+        }
+    }
+
+    private var settingsSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if keysTrusted {
+                Label("Helligkeitstasten steuern alle Monitore", systemImage: "keyboard")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                HStack {
+                    Label("Helligkeitstasten brauchen Bedienungshilfen-Zugriff", systemImage: "keyboard")
+                        .font(.caption)
+                    Spacer()
+                    Button("Erlauben") {
+                        BrightnessKeys.requestPermission()
+                    }.controlSize(.small)
+                }
+            }
+            Toggle("Beim Anmelden starten", isOn: Binding(
+                get: { launchAtLogin },
+                set: { LaunchAtLogin.set($0); launchAtLogin = LaunchAtLogin.isEnabled }))
+            HStack {
+                Spacer()
+                Button("Beenden") { NSApp.terminate(nil) }.controlSize(.small)
+            }
+        }
+    }
+}
