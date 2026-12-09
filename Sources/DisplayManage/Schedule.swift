@@ -6,6 +6,8 @@ struct SchedulePoint: Codable, Identifiable, Equatable {
     /// Minutes since midnight.
     var minutes: Int
     var brightness: Int
+    /// Optional MCCS color preset (VCP 0x14), e.g. 0x04 = 5000 K. nil keeps the previous one.
+    var colorPreset: Int?
 
     var timeString: String { String(format: "%02d:%02d", minutes / 60, minutes % 60) }
 }
@@ -31,6 +33,7 @@ final class ScheduleEngine {
     }
     private(set) var overrideUntil: Date?
     private(set) var lastApplied: Int?
+    private var lastAppliedPreset: Int?
 
     private let store: DisplayStore
     private var timer: Timer?
@@ -84,6 +87,28 @@ final class ScheduleEngine {
             lastApplied = target
             store.setAll(brightness: Double(target), manual: false)
         }
+        if let preset = effectiveColorPreset(at: Date()), force || preset != lastAppliedPreset {
+            lastAppliedPreset = preset
+            for d in store.displays where d.capabilities?.supports(.colorPreset) ?? true {
+                d.set(.colorPreset, preset)
+            }
+        }
+    }
+
+    /// Color preset of the active point, or of the latest earlier point that sets one (wrapping over midnight).
+    func effectiveColorPreset(at date: Date) -> Int? {
+        let points = sortedPoints
+        guard let active = activePoint(at: date), let start = points.firstIndex(where: { $0.id == active.id }) else { return nil }
+        for step in 0..<points.count {
+            if let preset = points[(start - step + points.count) % points.count].colorPreset { return preset }
+        }
+        return nil
+    }
+
+    /// Color presets offered in the editor: what the first monitor reports, or common defaults.
+    var colorPresetOptions: [Int] {
+        let reported = store.displays.first?.capabilities?.values(.colorPreset).map(Int.init) ?? []
+        return reported.isEmpty ? [0x01, 0x04, 0x05, 0x06, 0x08, 0x09] : reported
     }
 
     // MARK: - Schedule math

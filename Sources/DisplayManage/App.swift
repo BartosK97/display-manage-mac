@@ -59,6 +59,11 @@ struct DisplayManageApp: App {
         }
         .menuBarExtraStyle(.window)
 
+        Window("Monitor-Einstellungen", id: "monitor-settings") {
+            DisplaySettingsView(store: AppModel.shared.store)
+        }
+        .windowResizability(.contentSize)
+
         Window("Zeitplan", id: "schedule") {
             ScheduleEditorView(engine: AppModel.shared.schedule)
         }
@@ -71,6 +76,15 @@ struct DisplayManageApp: App {
             let c = d.channel.readSync(.contrast)
             print("\(d.productName) serial=\(d.alphanumericSerial) cgID=\(d.displayID.map(String.init) ?? "-") "
                   + "brightness=\(b.map { "\($0.current)/\($0.max)" } ?? "n/a") contrast=\(c.map { "\($0.current)/\($0.max)" } ?? "n/a")")
+            if CommandLine.arguments.contains("--verbose"), let caps = d.channel.capabilitiesSync() {
+                let parsed = MonitorCapabilities(string: caps)
+                for code in VCP.allCases where parsed.supports(code) {
+                    let v = d.channel.readSync(code)
+                    let opts = parsed.values(code).map { String(format: "%02X", $0) }.joined(separator: " ")
+                    print(String(format: "  %02X %@", code.rawValue, "\(code)"),
+                          v.map { "= \($0.current)/\($0.max)" } ?? "", opts.isEmpty ? "" : "[\(opts)]")
+                }
+            }
         }
         exit(0)
     }

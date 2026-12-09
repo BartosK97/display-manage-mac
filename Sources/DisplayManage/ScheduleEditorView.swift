@@ -11,7 +11,7 @@ struct ScheduleEditorView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. Zwischen zwei Punkten wird sanft übergeblendet.")
+            Text("Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. Zwischen zwei Punkten wird sanft übergeblendet. Optional wechselt auch die Farbtemperatur, z. B. abends auf 5000 K.")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -23,6 +23,12 @@ struct ScheduleEditorView: View {
                     Slider(value: Binding(get: { Double(point.brightness) },
                                           set: { point.brightness = Int($0.rounded()) }), in: 0...100)
                     Text("\(point.brightness) %").monospacedDigit().frame(width: 44, alignment: .trailing)
+                    Picker("", selection: $point.colorPreset) {
+                        Text("Farbe –").tag(Int?.none)
+                        ForEach(engine.colorPresetOptions, id: \.self) { Text(VCPNames.colorPreset(UInt8($0))).tag(Int?.some($0)) }
+                    }
+                    .labelsHidden().frame(width: 110)
+                    .help("Farbtemperatur ab diesem Zeitpunkt. „–“ behält die vorherige.")
                     Button(role: .destructive) {
                         draft.points.removeAll { $0.id == point.id }
                     } label: { Image(systemName: "minus.circle") }
@@ -55,7 +61,7 @@ struct ScheduleEditorView: View {
             }
         }
         .padding(20)
-        .frame(width: 420)
+        .frame(width: 560)
         .onAppear { draft = engine.config }
     }
 

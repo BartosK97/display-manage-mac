@@ -161,9 +161,16 @@ struct MenuContentView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
-            Button("Zeitplan bearbeiten …") {
-                openWindow(id: "schedule")
-                NSApp.activate(ignoringOtherApps: true)
+            HStack {
+                Button("Zeitplan bearbeiten …") {
+                    openWindow(id: "schedule")
+                    NSApp.activate(ignoringOtherApps: true)
+                }
+                Button("Monitor-Einstellungen …") {
+                    openWindow(id: "monitor-settings")
+                    NSApp.activate(ignoringOtherApps: true)
+                }
+                .disabled(store.displays.isEmpty)
             }
             .controlSize(.small)
         }

@@ -33,6 +33,62 @@ final class ManagedDisplay: Identifiable {
         contrast = value.clamped(0, 100)
         channel.write(.contrast, value: UInt16(contrast.rounded()))
     }
+
+    // MARK: - Advanced controls (color, input, mode, sharpness, power, reset)
+
+    struct Value { var current: Int; var max: Int }
+
+    private(set) var capabilities: MonitorCapabilities?
+    private(set) var values: [VCP: Value] = [:]
+    private(set) var isLoadingAdvanced = false
+
+    private static let advancedCodes: [VCP] = [.colorPreset, .inputSource, .displayMode, .sharpness,
+                                               .redGain, .greenGain, .blueGain]
+
+    /// Reads capabilities (once) and the current advanced values from the monitor.
+    func loadAdvanced() {
+        guard !isLoadingAdvanced else { return }
+        isLoadingAdvanced = true
+        let knownCaps = capabilities
+        DispatchQueue.global(qos: .userInitiated).async { [channel] in
+            let caps = knownCaps ?? channel.capabilitiesSync().map(MonitorCapabilities.init(string:))
+            var read: [VCP: Value] = [:]
+            for code in Self.advancedCodes where caps?.supports(code) ?? true {
+                if let v = channel.readSync(code) { read[code] = Value(current: v.current, max: v.max) }
+            }
+            DispatchQueue.main.async {
+                self.capabilities = caps
+                self.values.merge(read) { _, new in new }
+                self.isLoadingAdvanced = false
+            }
+        }
+    }
+
+    func supports(_ code: VCP) -> Bool { capabilities?.supports(code) ?? (values[code] != nil) }
+
+    func set(_ code: VCP, _ value: Int) {
+        values[code, default: Value(current: value, max: 100)].current = value
+        channel.write(code, value: UInt16(max(0, value)))
+    }
+
+    /// One-shot commands (power, reset). Reset values are re-read shortly after.
+    func send(_ code: VCP, _ value: Int) {
+        channel.write(code, value: UInt16(value))
+        if [.factoryReset, .resetColor, .resetBrightnessContrast].contains(code) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.reloadAfterReset() }
+        }
+    }
+
+    private func reloadAfterReset() {
+        DispatchQueue.global(qos: .userInitiated).async { [channel] in
+            let b = channel.readSync(.brightness), c = channel.readSync(.contrast)
+            DispatchQueue.main.async {
+                if let b { self.brightness = Double(b.current * 100 / max(b.max, 1)) }
+                if let c { self.contrast = Double(c.current * 100 / max(c.max, 1)) }
+                self.loadAdvanced()
+            }
+        }
+    }
 }
 
 @Observable
@@ -98,6 +154,8 @@ final class DisplayStore {
             }
         }
         displays = list
+        // Capabilities and color/input values load in the background for the settings window and schedule.
+        list.forEach { $0.loadAdvanced() }
     }
 
     // MARK: - Actions
