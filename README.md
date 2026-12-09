@@ -82,7 +82,21 @@ intact and actually reduces glare and power draw.
 4. Optional: click **Erlauben** in the menu to let the brightness keys control your monitors,
    and turn on **Beim Anmelden starten** to launch at login
 
-Releases are signed with a Developer ID and notarized by Apple, so they open without Gatekeeper warnings.
+### First launch: “Apple could not verify …”
+
+Releases are code-signed but **not notarized by Apple yet**, so macOS blocks the first launch. Allow it once:
+
+1. Open DisplayManage. macOS shows a warning, click **Done**
+2. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to DisplayManage
+3. Confirm with **Open** (and your password or Touch ID)
+
+Or remove the download quarantine flag in the terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/DisplayManage.app
+```
+
+After that it starts normally. Prefer not to trust a downloaded binary? [Build it yourself](#build--install).
 
 ## Build & install
 
@@ -101,9 +115,10 @@ Signing with a stable identity keeps the Accessibility permission across rebuild
 
 ### Release (maintainers)
 
-`scripts/release.sh` builds with the *Developer ID Application* certificate, packs a drag-to-install DMG,
-notarizes it with `notarytool` and staples the ticket. The version comes from `VERSION`. The one-time setup is described
-at the top of the script.
+`scripts/release.sh` packs a drag-to-install DMG (`build/DisplayManage-<version>.dmg`, version from `VERSION`).
+With a *Developer ID Application* certificate it also notarizes the DMG with `notarytool` and staples the ticket;
+without one it signs with the local *Apple Development* identity and skips notarization.
+The setup for notarized releases is described at the top of the script.
 
 ## How it works
 
