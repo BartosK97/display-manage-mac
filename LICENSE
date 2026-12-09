@@ -1,0 +1,45 @@
+DisplayManage Non-Commercial Revocable License
+Version 1.0
+
+Copyright (c) 2026 Bartlomiej Kleczek (bytebased Studio)
+
+1. Permission
+
+Subject to the conditions below, the copyright holder ("Licensor") grants you
+a free, non-exclusive, non-transferable permission to use, copy, modify and
+share this software and its source code ("Software"), including modified
+versions, for non-commercial purposes.
+
+2. Non-commercial only
+
+You may not use the Software, or any modified version or part of it, for
+commercial purposes. Commercial purposes include, without limitation:
+selling or licensing the Software or derived works, including it in a paid
+product or service, offering it as part of paid support, consulting or
+hosting, or using it to generate revenue in any other way.
+Commercial use requires a separate written agreement with the Licensor.
+
+3. Revocation and changes
+
+The Licensor may revoke this permission, in whole or in part, at any time and
+for any reason, or replace this license with different terms. Revocation or
+new terms take effect when the Licensor notifies you or publishes them in the
+official repository (https://github.com/BartosK97/display-manage-mac).
+After revocation you must stop using and distributing the Software and
+delete your copies within 30 days.
+
+4. Conditions
+
+When you share the Software or a modified version, you must include this
+license text and the copyright notice above, and clearly mark any changes
+you made.
+
+5. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. THIS INCLUDES
+ANY EFFECT ON CONNECTED DISPLAYS OR OTHER HARDWARE.
