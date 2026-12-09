@@ -33,6 +33,8 @@ intact and actually reduces glare and power draw.
   - Any manual change pauses the schedule until the next point; “Resume” applies it right away
 - **Brightness keys** (F1/F2 or the sun keys) control all external displays, with an on-screen indicator.
   Hold <kbd>⌥ Option</kbd> + <kbd>⇧ Shift</kbd> for fine steps
+- **Displays off, Mac keeps running**: one click sends all monitors to standby (e.g. at night while builds or downloads
+  keep running). Any mouse or keyboard input wakes them. Optionally keeps the Mac from idle-sleeping in the meantime
 - **Identical monitors are told apart** by serial number and labeled left/right
 - **Re-applies after sleep/wake** and when displays or the dock reconnect
 - **Launch at login** toggle
