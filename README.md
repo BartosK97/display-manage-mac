@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/BartosK97/display-manage-mac/releases/latest">Download</a> ·
+  <a href="#homebrew">Homebrew</a> ·
   <a href="#compatibility">Compatibility</a> ·
   <a href="#build--install">Build from source</a> ·
   made by <a href="https://bytebased.at">bytebased Studio</a>
@@ -76,13 +77,24 @@ intact and actually reduces glare and power draw.
 
 ## Install
 
+### Homebrew
+
+```bash
+brew install --cask --no-quarantine bartosk97/tap/displaymanage
+```
+
+On Homebrew 6+ you'll be asked to trust the tap once: run the `brew trust bartosk97/tap` command it prints,
+then re-run the install. `--no-quarantine` skips the Gatekeeper prompt for this non-notarized build.
+
+### Manual
+
 1. Download the latest `DisplayManage-x.y.z.dmg` from [Releases](https://github.com/BartosK97/display-manage-mac/releases/latest)
 2. Open it and drag **DisplayManage** into **Applications**
 3. Start it. A sun icon appears in the menu bar
 4. Optional: click **Erlauben** in the menu to let the brightness keys control your monitors,
    and turn on **Beim Anmelden starten** to launch at login
 
-### First launch: “Apple could not verify …”
+### First launch after manual install: “Apple could not verify …”
 
 Releases are code-signed but **not notarized by Apple yet**, so macOS blocks the first launch. Allow it once:
 
