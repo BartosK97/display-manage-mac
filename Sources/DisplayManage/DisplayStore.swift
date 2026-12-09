@@ -93,7 +93,7 @@ final class DisplayStore {
         let names = Dictionary(grouping: list, by: \.name)
         for (_, group) in names where group.count > 1 {
             for (i, m) in group.enumerated() {
-                let label = group.count == 2 ? (i == 0 ? "links" : "rechts") : "\(i + 1)"
+                let label = group.count == 2 ? (i == 0 ? String(localized: "links") : String(localized: "rechts")) : "\(i + 1)"
                 m.name += " (\(label))"
             }
         }

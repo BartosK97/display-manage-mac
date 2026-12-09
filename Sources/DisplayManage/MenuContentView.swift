@@ -18,7 +18,7 @@ struct MenuContentView: View {
             header
 
             if store.displays.isEmpty {
-                Text(store.isScanning ? "Suche Monitore …" : "Kein DDC-fähiger Monitor gefunden.")
+                Text(store.isScanning ? LocalizedStringKey("Suche Monitore …") : LocalizedStringKey("Kein DDC-fähiger Monitor gefunden."))
                     .foregroundStyle(.secondary)
             } else {
                 if store.displays.count > 1 {
@@ -83,7 +83,7 @@ struct MenuContentView: View {
         }
     }
 
-    private func sliderRow(title: String?, systemImage: String, value: Binding<Double>) -> some View {
+    private func sliderRow(title: LocalizedStringKey?, systemImage: String, value: Binding<Double>) -> some View {
         HStack(spacing: 8) {
             Image(systemName: systemImage).frame(width: 18).foregroundStyle(.secondary)
             if let title { Text(title).frame(width: 36, alignment: .leading) }
@@ -95,7 +95,7 @@ struct MenuContentView: View {
 
     private func showAbout() {
         let credits = NSMutableAttributedString(
-            string: "Helligkeit externer Monitore per DDC/CI.\n",
+            string: String(localized: "Helligkeit externer Monitore per DDC/CI.") + "\n",
             attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
         credits.append(NSAttributedString(string: "bytebased.at", attributes: [
             .font: NSFont.systemFont(ofSize: 11), .link: URL(string: "https://bytebased.at")!]))
@@ -134,7 +134,7 @@ struct MenuContentView: View {
     private var presets: some View {
         HStack(spacing: 6) {
             ForEach(Self.presets, id: \.0) { name, value in
-                Button(name) { store.setAll(brightness: Double(value)) }
+                Button(LocalizedStringKey(name)) { store.setAll(brightness: Double(value)) }
                     .controlSize(.small)
             }
             Spacer()

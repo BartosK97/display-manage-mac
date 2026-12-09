@@ -54,7 +54,7 @@ enum DisplayDiscovery {
             lastAttributes = nil
             let serial = (product["SerialNumber"] as? NSNumber)?.uint32Value ?? 0
             let alnum = product["AlphanumericSerialNumber"] as? String ?? ""
-            let name = product["ProductName"] as? String ?? "Externer Monitor"
+            let name = product["ProductName"] as? String ?? String(localized: "Externer Monitor")
 
             guard let channel = DDCChannel(ioService: entry, label: alnum.isEmpty ? "\(serial)" : alnum) else { continue }
             results.append(DiscoveredDisplay(serial: serial, alphanumericSerial: alnum, productName: name,

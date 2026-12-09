@@ -11,8 +11,7 @@ struct ScheduleEditorView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. "
-                 + "Zwischen zwei Punkten wird sanft übergeblendet.")
+            Text("Ab der jeweiligen Uhrzeit gilt die Helligkeit für alle externen Monitore. Zwischen zwei Punkten wird sanft übergeblendet.")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
