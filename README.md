@@ -1,22 +1,114 @@
 # DisplayManage
 
-Menu bar app that dims external monitors via DDC/CI (works through the Anker Prime TB5 dock, HDMI).
+**Control the real hardware brightness of your external monitors from the macOS menu bar.**
+With a daily schedule that dims them smoothly in the evening, and the brightness keys working on all screens.
 
-- Brightness slider per display and for all displays, contrast optional
-- Presets: Hell 100, Tag 80, Abend 40, Nacht 15
-- Daily schedule with smooth fades (default 07:00 80 %, 17:00 55 %, 20:00 30 %, 22:00 15 %, 30 min transition).
-  A manual change pauses the schedule until the next point.
-- Brightness keys control all external displays (needs Accessibility permission).
-  Option+Shift for fine steps.
-- Re-applies after wake and when displays reconnect.
+DisplayManage talks to your monitors over **DDC/CI**, the standard control channel built into most
+monitors. It changes the backlight itself instead of putting a dark overlay on the image. That keeps colors and contrast
+intact and actually reduces glare and power draw.
 
-Uses the private `IOAVService` API (Apple Silicon), like MonitorControl / BetterDisplay. Not App Store compatible.
+---
 
-## Build
+## Features
+
+- **Per-display sliders** for brightness, plus optional contrast
+- **"All" slider** to move every external display together
+- **Presets**: Bright (100), Day (80), Evening (40), Night (15)
+- **Daily schedule** with smooth fades between points
+  - Default: 07:00 → 80 %, 17:00 → 55 %, 20:00 → 30 %, 22:00 → 15 %, 30 min transition
+  - Any manual change pauses the schedule until the next point; “Resume” applies it right away
+- **Brightness keys** (F1/F2 or the sun keys) control all external displays, with an on-screen indicator.
+  Hold <kbd>⌥ Option</kbd> + <kbd>⇧ Shift</kbd> for fine steps
+- **Identical monitors are told apart** by serial number and labeled left/right
+- **Re-applies after sleep/wake** and when displays or the dock reconnect
+- **Launch at login** toggle
+- Lightweight native SwiftUI app with no Dock icon, no background services and no network access
+
+> The UI is currently in German.
+
+## Compatibility
+
+| | Supported |
+|---|---|
+| **Mac** | Apple Silicon (M1, M2, M3, M4 families) |
+| **macOS** | 14 Sonoma or later |
+| **Connections** | USB-C / Thunderbolt (DisplayPort Alt Mode), Thunderbolt docks, HDMI and DisplayPort from docks and adapters, the Mac's built-in HDMI port on most models |
+| **Monitors** | Any monitor with DDC/CI support (most office and gaming monitors from Dell, LG, Samsung, BenQ, ASUS, AOC, Philips, Lenovo, …) |
+
+### Tested setup
+
+- MacBook Pro M4 Pro, macOS 27
+- Anker Prime Docking Station (14-in-1, 8K, Thunderbolt 5)
+- 2 × Dell U2424HE over HDMI from the dock
+
+### Not supported
+
+- **Intel Macs**. They use a different DDC API that this app does not implement (yet).
+- **DisplayLink docks and adapters**. Their virtual displays don't pass DDC through.
+- **Apple displays** (Studio Display, Pro Display XDR, built-in panels). macOS already controls these natively.
+- **Most TVs** and some cheap monitors that don't implement DDC/CI.
+- **Some built-in HDMI ports on early M1 Macs** (e.g. M1 Mac mini HDMI) are known to block DDC. Use USB-C instead.
+
+### Troubleshooting
+
+- **Monitor not detected or slider does nothing.** Check the monitor's on-screen menu and make sure **DDC/CI** is enabled
+  (on Dell: *Others → DDC/CI → On*). Then click the refresh button in the menu.
+- **Brightness keys don't work.** Grant access in *System Settings → Privacy & Security → Accessibility*
+  (the menu has an “Allow” button that opens the prompt).
+- **Check what the app sees** from the terminal:
+
+  ```bash
+  /Applications/DisplayManage.app/Contents/MacOS/DisplayManage --list
+  ```
+
+## Build & install
+
+Requires Xcode (or the Command Line Tools) with Swift 5.10+.
 
 ```bash
-scripts/build-app.sh            # build + sign into build/
-scripts/build-app.sh --install  # also copy to /Applications
+git clone https://github.com/BartosK97/display-manage-mac.git
+cd display-manage-mac
+scripts/build-app.sh --install
+open /Applications/DisplayManage.app
 ```
 
-Debug: `DisplayManage.app/Contents/MacOS/DisplayManage --list` prints detected displays and their DDC values.
+`build-app.sh` signs the app with the first *Developer ID* or *Apple Development* identity in your keychain,
+or falls back to an ad-hoc signature. Override with `SIGN_IDENTITY="..." scripts/build-app.sh`.
+Signing with a stable identity keeps the Accessibility permission across rebuilds.
+
+## How it works
+
+On Apple Silicon, external displays are driven by the Display Coprocessor (DCP). Each external output exposes a
+`DCPAVServiceProxy` in the IORegistry. DisplayManage opens it through the `IOAVService` I²C functions and sends
+standard MCCS VCP commands (`0x10` brightness, `0x12` contrast) to the monitor at address `0x37`.
+
+These are **private Apple APIs**, the same ones used by tools like MonitorControl and m1ddc. They work reliably today,
+but Apple could change them in a future macOS release. For that reason the app can't be distributed on the Mac App Store.
+
+```
+Sources/DisplayManage/
+├── DDC.swift                 # IOAVService bindings, VCP read/write with write coalescing
+├── DisplayDiscovery.swift    # IORegistry walk, pairs DDC services with displays by serial number
+├── DisplayStore.swift        # Observable display state and actions
+├── Schedule.swift            # Daily schedule with smoothstep fades and manual override
+├── BrightnessKeys.swift      # CGEventTap for the hardware brightness keys
+├── BrightnessHUD.swift       # On-screen brightness indicator
+├── MenuContentView.swift     # Menu bar popover
+├── ScheduleEditorView.swift  # Schedule editor window
+└── App.swift                 # App entry, wiring, launch at login
+```
+
+## Roadmap ideas
+
+- Input source switching (HDMI / DisplayPort / USB-C) as a software KVM between Macs
+- Color temperature / color preset per time of day
+- Sunrise/sunset-based schedule
+- English UI
+
+## License
+
+**Source-available, non-commercial.** You may use, modify and share DisplayManage for free for non-commercial purposes.
+Commercial use is not allowed without written permission. The author may revoke or change these terms at any time.
+See [LICENSE](LICENSE) for the full terms.
+
+© 2026 Bartlomiej Kleczek (bytebased Studio)
