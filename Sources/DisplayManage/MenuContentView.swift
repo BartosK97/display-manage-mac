@@ -90,6 +90,23 @@ struct MenuContentView: View {
         }
     }
 
+    private func showAbout() {
+        let credits = NSMutableAttributedString(
+            string: "Helligkeit externer Monitore per DDC/CI.\n",
+            attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
+        credits.append(NSAttributedString(string: "bytebased.at", attributes: [
+            .font: NSFont.systemFont(ofSize: 11), .link: URL(string: "https://bytebased.at")!]))
+        credits.append(NSAttributedString(string: "  ·  ", attributes: [.font: NSFont.systemFont(ofSize: 11)]))
+        credits.append(NSAttributedString(string: "GitHub", attributes: [
+            .font: NSFont.systemFont(ofSize: 11),
+            .link: URL(string: "https://github.com/BartosK97/display-manage-mac")!]))
+        let para = NSMutableParagraphStyle(); para.alignment = .center
+        credits.addAttribute(.paragraphStyle, value: para, range: NSRange(location: 0, length: credits.length))
+
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+    }
+
     private var presets: some View {
         HStack(spacing: 6) {
             ForEach(Self.presets, id: \.0) { name, value in
@@ -147,7 +164,13 @@ struct MenuContentView: View {
                 get: { launchAtLogin },
                 set: { LaunchAtLogin.set($0); launchAtLogin = LaunchAtLogin.isEnabled }))
             HStack {
+                Link(destination: URL(string: "https://bytebased.at")!) {
+                    Text("by bytebased Studio").font(.caption)
+                }
+                .foregroundStyle(.secondary)
+                .help("bytebased.at")
                 Spacer()
+                Button("Über") { showAbout() }.controlSize(.small)
                 Button("Beenden") { NSApp.terminate(nil) }.controlSize(.small)
             }
         }
